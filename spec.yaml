@@ -34,7 +34,7 @@ requirements:
   # get_incident_events arrived in 2.34.0; 2.37.0 matches the other workflows split out of
   # the incident report.
   - name: ecoscope-platform
-    version: ">=2.37.0,<3.0.0"
+    version: ">=2.49.0,<3.0.0"
     channel: https://repo.prefix.dev/ecoscope-workflows/
 
   # wd-partner-tasks: src/ecoscope-workflows-ext-wd (draw_incident_events_map, in _incidents.py).
@@ -178,6 +178,8 @@ workflow:
           input_column_name: event_type_display
           output_column_name: type_color
           colormap: ${{ workflow.event_type_colors.return }}
+          no_data_color: null
+          no_data_value: null
 
       - id: incidents_split
         task: split_groups

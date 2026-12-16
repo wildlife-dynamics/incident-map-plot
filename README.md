@@ -32,11 +32,11 @@ get_incident_events (platform)   incidents in the range → their events, displa
   → color_map_by_frequency (event_type_display → {type: colour}, most common first)
   → apply_color_map (→ type_color)
   → split_groups (Incident, or all)
-  → draw_incident_events_map (ext-wd) → persist_text → map widget
+  → draw_incident_events_map (ext-wd, deck.gl JSON) → native map widget
   → gather_dashboard
 ```
 
-Tasks come from `ecoscope-platform` (≥ 2.37.0) and, for the map, `ecoscope-workflows-ext-wd` 0.0.21 ([wd-partner-tasks](https://github.com/wildlife-dynamics/wd-partner_tasks), `src/ecoscope-workflows-ext-wd`). Both packages have a task named `get_incident_events`; the spec names the platform one by its module path. Nested incidents are followed up to 5 levels deep and icons are always downloaded (`max_depth: 5`, `include_icons: true`, fixed in `spec.yaml`).
+Tasks come from `ecoscope-platform` (≥ 2.37.0) and, for the map, `ecoscope-workflows-ext-wd` 0.0.41 ([wd-partner-tasks](https://github.com/wildlife-dynamics/wd-partner_tasks), `src/ecoscope-workflows-ext-wd`). Both packages have a task named `get_incident_events`; the spec names the platform one by its module path. Nested incidents are followed up to 5 levels deep and icons are always downloaded (`max_depth: 5`, `include_icons: true`, fixed in `spec.yaml`).
 
 ## Local development
 
